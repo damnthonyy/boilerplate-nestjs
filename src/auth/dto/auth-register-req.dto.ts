@@ -28,7 +28,7 @@ export class AuthRegisterRequestDto {
     @Validate(validateLastname)
     lastname: string;
 
-    @ApiProperty({  example:Role })
+    @ApiProperty({  example:Role.USER })
     @IsEnum(Role)
     @IsNotEmpty()
     role: Role;

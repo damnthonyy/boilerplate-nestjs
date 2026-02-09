@@ -1,7 +1,7 @@
 import { CreateUserDto } from "./dto/create-user.dto";
 import { UserService } from "./user.service";
 import { ApiOperation, ApiResponse, ApiBody, ApiTags, ApiParam, ApiBearerAuth } from "@nestjs/swagger";
-import { Body, Controller, Delete, Get, Param, Post, Put, UseGuards } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, UseGuards } from "@nestjs/common";
 import { User } from "./domain/user";
 import { UpdateUserDto } from "./dto/update-user.dto";
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
@@ -34,7 +34,7 @@ export class UserController {
     @ApiOperation({ summary: 'Get a user by id' })
     @ApiResponse({ status: 200, description: 'User fetched successfully' })
     @ApiParam({ name: 'id', description: 'The id of the user' })
-    async findById(@Param('id') id: number): Promise<User> {
+    async findById(@Param('id', ParseIntPipe) id: number): Promise<User> {
         return await this.userService.findById(id);
     }
 
@@ -44,7 +44,7 @@ export class UserController {
     @ApiOperation({ summary: 'Update a user' })
     @ApiResponse({ status: 200, description: 'User updated successfully' })
     @ApiBody({ type: UpdateUserDto })
-    async update(@Param('id') id: number, @Body() updateUserDto: UpdateUserDto): Promise<User> {
+    async update(@Param('id', ParseIntPipe) id: number, @Body() updateUserDto: UpdateUserDto): Promise<User> {
         return await this.userService.update(id, updateUserDto);
     }
 
@@ -54,7 +54,7 @@ export class UserController {
     @ApiOperation({ summary: 'Delete a user' })
     @ApiResponse({ status: 200, description: 'User deleted successfully' })
     @ApiParam({ name: 'id', description: 'The id of the user' })
-    async delete(@Param('id') id: number): Promise<void> {
+    async delete(@Param('id', ParseIntPipe) id: number): Promise<void> {
         return await this.userService.delete(id);
     }
 }
